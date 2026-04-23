@@ -22,12 +22,12 @@
         }
 
         body.light-mode {
-            --bg-main: #f1f5f9;
-            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.9);
             --primary: #2563eb;
             --text-main: #0f172a;
-            --text-dim: #475569;
-            --glass-border: rgba(0, 0, 0, 0.05);
+            --text-dim: #64748b;
+            --glass-border: rgba(0, 0, 0, 0.08);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -35,7 +35,7 @@
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
-            transition: all 0.3s ease;
+            transition: background 0.3s ease;
             overflow-x: hidden;
         }
 
@@ -68,10 +68,15 @@
             gap: 20px;
         }
 
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
         .nav-links a {
             color: var(--text-main);
             text-decoration: none;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             transition: color 0.3s;
         }
 
@@ -87,7 +92,7 @@
         .hero h1 { 
             font-size: clamp(2.5rem, 5vw, 4rem); 
             margin-bottom: 20px;
-            background: linear-gradient(to right, #fff, var(--primary));
+            background: linear-gradient(to right, var(--text-main), var(--primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -99,16 +104,18 @@
             border-radius: 12px;
             text-decoration: none;
             font-weight: 700;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
             display: inline-block;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
             border: none;
             cursor: pointer;
         }
 
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4); }
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
             margin-top: 80px;
         }
@@ -120,12 +127,23 @@
             border: 1px solid var(--glass-border);
             backdrop-filter: blur(12px);
             text-align: left;
+            transition: border 0.3s;
         }
 
-        .card h3 { color: var(--primary); margin-bottom: 10px; }
+        .card:hover { border-color: var(--primary); }
+
+        .card h3 { 
+            color: var(--primary); 
+            margin-bottom: 12px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p { color: var(--text-dim); line-height: 1.6; }
 
         .footer-socials {
-            margin-top: 30px;
+            margin-top: 50px;
             display: flex;
             justify-content: center;
             gap: 30px;
@@ -144,41 +162,44 @@
 
         .theme-toggle {
             cursor: pointer;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
+            background: var(--text-main);
+            color: var(--bg-main);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
         }
 
-        /* Modal styling */
+        /* Modal styling - ROCKET REMOVED */
         .modal {
             display: none;
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: var(--bg-main);
+            background: var(--bg-card);
             padding: 40px;
-            border-radius: 24px;
-            border: 1px solid var(--primary);
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
             z-index: 1000;
             text-align: center;
             width: 90%;
-            max-width: 400px;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
         }
 
         .overlay {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
+            background: rgba(0,0,0,0.7);
             z-index: 999;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(4px);
         }
     </style>
 </head>
@@ -186,9 +207,9 @@
 
     <div class="overlay" id="overlay" onclick="closeModal()"></div>
     <div class="modal" id="modal">
-        <h2>🚀 Security Audit</h2>
-        <p style="margin: 20px 0; color: var(--text-dim);">Mainnet access is currently restricted during our V1 security audit. Stay tuned on X for updates.</p>
-        <button class="btn-primary" onclick="closeModal()">Close</button>
+        <h2 style="margin-bottom: 15px;">Security Audit In Progress</h2>
+        <p style="margin-bottom: 30px; color: var(--text-dim); font-size: 0.95rem; line-height: 1.5;">To maintain the highest security standards for the Global Recovery Protocol, mainnet access is temporarily restricted. Please monitor our official channels.</p>
+        <button class="btn-primary" onclick="closeModal()" style="width: 100%;">Acknowledge</button>
     </div>
 
     <nav>
@@ -211,22 +232,22 @@
     <div class="container">
         <div class="hero">
             <h1>Secure Your Digital Future</h1>
-            <p style="color: var(--text-dim); margin-bottom: 40px;">Professional asset recovery for <b>Base</b>, <b>Ethereum</b>, and <b>Bitcoin</b>.</p>
+            <p style="color: var(--text-dim); margin-bottom: 40px; font-size: 1.1rem;">Professional asset recovery for <b>Base</b>, <b>Ethereum</b>, and <b>Bitcoin</b>.</p>
             <button class="btn-primary" onclick="openModal()">Add to Browser (Free)</button>
         </div>
 
         <div class="grid">
             <div class="card">
-                <h3>🛡️ Zero-Server</h3>
-                <p style="color: var(--text-dim);">Non-custodial architecture. Your keys, your recovery.</p>
+                <h3><i class="fa-solid fa-shield-heart"></i> Zero-Server</h3>
+                <p>Non-custodial architecture. Your keys never leave your local environment.</p>
             </div>
             <div class="card">
-                <h3>⚡ Private Bundle</h3>
-                <p style="color: var(--text-dim);">Flashbots integration to prevent sandwich attacks.</p>
+                <h3><i class="fa-solid fa-bolt"></i> Private Bundle</h3>
+                <p>Flashbots integration to prevent front-run and sandwich attacks.</p>
             </div>
             <div class="card">
-                <h3>🌐 Multi-Chain</h3>
-                <p style="color: var(--text-dim);">One protocol for all EVM and UTXO networks.</p>
+                <h3><i class="fa-solid fa-globe"></i> Multi-Chain</h3>
+                <p>Universal protocol support for all EVM and Bitcoin UTXO networks.</p>
             </div>
         </div>
 
@@ -237,7 +258,7 @@
         </div>
     </div>
 
-    <footer style="padding: 40px; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+    <footer style="padding: 60px 40px; color: var(--text-dim); font-size: 0.8rem; text-align: center; border-top: 1px solid var(--glass-border);">
         <p>&copy; 2026 Crypto Shield Protocol. Verified Open Source.</p>
     </footer>
 
