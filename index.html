@@ -9,7 +9,7 @@
     <meta property="og:title" content="Crypto Shield Protocol">
     <meta property="og:image" content="https://lawu22.github.io/crypto-shield/logo.png">
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
@@ -62,10 +62,15 @@
 
         .logo img { height: 32px; margin-right: 10px; }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
         .nav-links a {
             color: var(--text-main);
             text-decoration: none;
-            margin-left: 20px;
             font-size: 1.2rem;
             transition: color 0.3s;
         }
@@ -137,6 +142,19 @@
             transform: translateY(-3px);
         }
 
+        .theme-toggle {
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
         /* Modal styling */
         .modal {
             display: none;
@@ -178,10 +196,15 @@
             <img src="logo.png" alt="Logo">
             <span>CRYPTO<span style="color: var(--primary);">SHIELD</span></span>
         </div>
-        <div class="nav-links">
-            <a href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://discord.com" target="_blank"><i class="fa-brands fa-discord"></i></a>
-            <a href="https://github.com/Lawu22/crypto-shield" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://discord.com" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/Lawu22/crypto-shield" target="_blank"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fa-solid fa-circle-half-stroke"></i> Mode
+            </button>
         </div>
     </nav>
 
@@ -208,9 +231,9 @@
         </div>
 
         <div class="footer-socials">
-            <a href="https://x.com" target="_blank" title="Follow us on X"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://discord.com" target="_blank" title="Join Discord"><i class="fa-brands fa-discord"></i></a>
-            <a href="https://github.com/Lawu22/crypto-shield" target="_blank" title="GitHub Source"><i class="fa-brands fa-github"></i></a>
+            <a href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://discord.com" target="_blank"><i class="fa-brands fa-discord"></i></a>
+            <a href="https://github.com/Lawu22/crypto-shield" target="_blank"><i class="fa-brands fa-github"></i></a>
         </div>
     </div>
 
@@ -219,6 +242,9 @@
     </footer>
 
     <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
         function openModal() {
             document.getElementById('modal').style.display = 'block';
             document.getElementById('overlay').style.display = 'block';
