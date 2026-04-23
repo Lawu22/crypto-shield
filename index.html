@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Shield | Global Recovery Protocol</title>
+    <style>
+        :root {
+            --bg-main: #0a0f1d;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        .light-mode {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent: #2563eb;
+            --border: #e2e8f0;
+        }
+
+        body {
+            margin: 0; font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main); color: var(--text-primary);
+            transition: 0.3s; line-height: 1.6;
+        }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 10%; border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; background: var(--bg-main); z-index: 100;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        .hero {
+            padding: 100px 10% 60px; text-align: center;
+            background: radial-gradient(circle at top, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 800; }
+        p.subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 30px; }
+
+        .btn-download {
+            background: var(--accent); color: white; padding: 15px 40px;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            display: inline-block; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-download:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4); }
+
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; padding: 60px 10%;
+        }
+
+        .card {
+            background: var(--bg-card); padding: 30px; border-radius: 20px;
+            border: 1px solid var(--border); text-align: center;
+        }
+
+        .card h3 { color: var(--accent); margin-bottom: 15px; }
+
+        .theme-btn {
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--text-primary); padding: 8px 15px; border-radius: 20px; cursor: pointer;
+        }
+
+        footer { text-align: center; padding: 40px; font-size: 0.9rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            nav { padding: 15px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CRYPTO<span>SHIELD</span></div>
+        <button class="theme-btn" id="themeToggle">🌙 Mode</button>
+    </nav>
+
+    <section class="hero">
+        <h1>Recover Assets <br><span>With Confidence</span></h1>
+        <p class="subtitle">The first global recovery protocol designed to rescue assets from drained wallets using secure private bundles.</p>
+        <a href="#" class="btn-download">Add to Browser (Free)</a>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>Zero-Server</h3>
+            <p>Your private keys are processed locally. We never store or transmit your sensitive data.</p>
+        </div>
+        <div class="card">
+            <h3>Private Bundle</h3>
+            <p>Bypass public mempools to avoid front-run bots and drainers using secure RPC relays.</p>
+        </div>
+        <div class="card">
+            <h3>Gas Payer</h3>
+            <p>Use a separate safe wallet to pay for transaction fees on the victim's wallet.</p>
+        </div>
+        <div class="card">
+            <h3>Multi-Chain</h3>
+            <p>Support for Base, Ethereum, BSC, Polygon, and upcoming Bitcoin Mainnet integration.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Crypto Shield Protocol. Built for a safer Web3.
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            themeToggle.innerText = document.body.classList.contains('light-mode') ? '☀️ Light' : '🌙 Dark';
+        });
+    </script>
+</body>
+</html>
